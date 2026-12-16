@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Atlas.FractionalBarrier.fractional_barrier",
+    "Atlas.FractionalBarrier.fractional_barrier_lrc",
+    "Atlas.ConjectureWFalse.conjecture_W_false",
+    "Atlas.Pyramid.pyramid_general",
+    "Atlas.Pyramid.pyramid"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

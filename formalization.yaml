@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lonely runner conjecture: universal fractional LP barrier, weighted Conjecture W refutation, and pyramid lemma"
+  description: >
+    Lean 4 + Mathlib formalization of three unconditional structural theorems on the lonely runner
+    conjecture: (1) the exact hitting-set LP optimum Lambda(1/(k+1)) = (k+1)/2 (and 1/(2*eps) for
+    all 0 < eps <= 1/2) via Weyl equidistribution on UnitAddCircle; (2) the explicit refutation of
+    weighted Conjecture W (max e + sum e <= 1 implies feasibility) on V = (1, 2, 3) at
+    e = (13/50, 1/5, 13/50); and (3) the rational pyramid lonely-time lower bound and forced-multiple
+    counterexample lemma.
+  authors:
+    - name: "David H. Silver"
+      orcid: "0000-0002-3071-304X"
+  responsible_maintainers:
+    - "David H. Silver"
+  license: "MIT"
+
+sources:
+  - title: "Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture"
+    authors: ["David H. Silver"]
+    id: "https://doi.org/10.5281/zenodo.25305946"
+    type: "preprint"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Companion 34-page manuscript and public library (https://github.com/silverdavi/lonely-runner)."
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11J13"
+    - "11B75"
+    - "05D10"
+
+status:
+  scope: >
+    Challenge.lean is the statement-only specification module declaring 5 unconditional target theorems
+    with `by sorry` placeholders as required by Comparator, and Solution.lean together with the 4
+    supporting proof modules compiles with zero sorry, zero native_decide, and only the three standard
+    Lean axioms. All 6 Lean modules start with `module`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Atlas.FractionalBarrier.fractional_barrier"
+      file: "Atlas/FractionalBarrier/Barrier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Atlas.FractionalBarrier.fractional_barrier_lrc"
+      file: "Atlas/FractionalBarrier/Barrier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Atlas.ConjectureWFalse.conjecture_W_false"
+      file: "Atlas/WeightedLRC/ConjectureWFalse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Atlas.Pyramid.pyramid_general"
+      file: "Atlas/Pyramid/PyramidLemma.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Atlas.Pyramid.pyramid"
+      file: "Atlas/Pyramid/PyramidLemma.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent CLI orchestration with independent adversarial Lean audit"
+      tool_setup: "Lean 4.36.0 + Mathlib (fc4f59e5)"
+  notes: >
+    Proofs and Lean 4 formalizations were developed in a human-directed, agent-assisted workflow and
+    audited for statement fidelity and standard-axiom purity.
+
+review:
+  status: "author-verified"
+  notes: >
+    Statement surface in Challenge.lean (82 lines) matches Solution.lean with identical names, types,
+    and definitions.
