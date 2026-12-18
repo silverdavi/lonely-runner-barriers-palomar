@@ -3,11 +3,9 @@ module
 public import Mathlib
 
 /-!
-# The universal fractional barrier
+# The universal Borel-measure packing barrier
 
-Source: `Silver (2026), doi:10.5281/zenodo.25305946`, Theorem 1 (= O2 of
-`orchestrator/NOTES.md` in the same campaign), and part (c) of
-`Silver (2026), Section 2`.
+Source: `Silver (2026), doi:10.5281/zenodo.25305946`, Section 2 and Section 9.1.
 
 For `0 < ε ≤ 1/2` let `B_m(ε) = {t ∈ ℝ/ℤ : ‖m t‖ < ε}` (`badSet m ε`; `‖·‖` is the distance to the
 nearest integer, see `mem_badSet_coe`). A finite Borel measure `w` on `ℝ/ℤ` is *feasible* if

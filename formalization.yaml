@@ -2,14 +2,23 @@
 version: "v0.4"
 
 project:
-  name: "Lonely runner conjecture: universal fractional LP barrier, weighted Conjecture W refutation, and pyramid lemma"
+  name: "Lonely runner conjecture: Borel-measure packing barrier, weighted Conjecture W refutation, and pyramid bounds"
   description: >
-    Lean 4 + Mathlib formalization of three unconditional structural theorems on the lonely runner
-    conjecture: (1) the exact hitting-set LP optimum Lambda(1/(k+1)) = (k+1)/2 (and 1/(2*eps) for
-    all 0 < eps <= 1/2) via Weyl equidistribution on UnitAddCircle; (2) the explicit refutation of
-    weighted Conjecture W (max e + sum e <= 1 implies feasibility) on V = (1, 2, 3) at
-    e = (13/50, 1/5, 13/50); and (3) the rational pyramid lonely-time lower bound and forced-multiple
-    counterexample lemma.
+    Lean 4 + Mathlib formalization of six unconditional theorems across three barrier and reduction
+    results for the lonely runner conjecture: (1) the Borel-measure packing optimum on the unit circle
+    UnitAddCircle, proving via Weyl equidistribution that for 0 < eps <= 1/2 the maximum total mass
+    w(Set.univ) of a finite Borel measure w satisfying w({t : ||m * t|| < eps}) <= 1 for every positive
+    integer speed m >= 1 is 1/(2*eps), and equals (k + 1)/2 at eps = 1/(k + 1) for every integer k >= 1
+    (the continuous packing dual of the fractional hitting-set covering relaxation, whose weak-duality
+    covering lower bound sum y_m >= 1/(2*eps) is also proved in Barrier.lean while strong covering
+    minimax equality is not formalized here); (2) both the infeasibility of the specific three-runner
+    zero-shift instance v = (1, 2, 3), e = (13/50, 1/5, 13/50) (where max_j e_j + sum_i e_i = 49/50 <= 1)
+    and the resulting negation of the universal weighted Conjecture W claim; and (3) both the general
+    rational pyramid clearance bound v0/(q*(M + v0)) at t = 1/q + 1/(q*(M + v0)) (for a finite set V
+    of positive integer speeds bounded by M, positive integer q >= 1, and positive v0 in V bounding below
+    all multiples of q in V) and the forced-multiple counterexample bound (for k indexed speeds <= M
+    forming a counterexample and any integer 1 <= q <= k, some speed v_i divisible by q satisfies
+    v_i * (k + 1 - q) < q * M).
   authors:
     - name: "David H. Silver"
       orcid: "0000-0002-3071-304X"
@@ -24,7 +33,16 @@ sources:
     type: "preprint"
     relationship: "formalizes"
     author_endorsement: "participated"
-    note: "Companion 34-page manuscript and public library (https://github.com/silverdavi/lonely-runner)."
+    note: "Companion 34-page manuscript and public archive (https://github.com/silverdavi/lonely-runner)."
+
+related_formalizations:
+  - id: "https://github.com/silverdavi/lonely-runner"
+    relationship: "adapts"
+    note: >
+      Standalone Comparator packaging of the author's own Lean 4 modules Barrier.lean,
+      ConjectureWFalse.lean, and PyramidLemma.lean from lean_sota/ in silverdavi/lonely-runner
+      (https://doi.org/10.5281/zenodo.25305946), ported by the same author to Lean 4.36.0 module
+      headers with an explicit Challenge/Solution specification surface.
 
 classification:
   arxiv:
@@ -37,7 +55,7 @@ classification:
 
 status:
   scope: >
-    Challenge.lean is the statement-only specification module declaring 5 unconditional target theorems
+    Challenge.lean is the statement-only specification module declaring 6 unconditional target theorems
     with `by sorry` placeholders as required by Comparator, and Solution.lean together with the 4
     supporting proof modules compiles with zero sorry, zero native_decide, and only the three standard
     Lean axioms. All 6 Lean modules start with `module`.
@@ -55,6 +73,11 @@ status:
       comparator_config: "comparator.json"
     - declaration: "Atlas.FractionalBarrier.fractional_barrier_lrc"
       file: "Atlas/FractionalBarrier/Barrier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Atlas.ConjectureWFalse.not_feasible_123"
+      file: "Atlas/WeightedLRC/ConjectureWFalse.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -86,5 +109,5 @@ automation:
 review:
   status: "author-verified"
   notes: >
-    Statement surface in Challenge.lean (82 lines) matches Solution.lean with identical names, types,
-    and definitions.
+    Statement surface in Challenge.lean matches Solution.lean across all 6 compared theorems with
+    identical names, types, and definitions.

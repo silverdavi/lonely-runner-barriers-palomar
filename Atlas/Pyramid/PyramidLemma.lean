@@ -4,15 +4,18 @@ public import Mathlib
 public import Atlas.LonelyRunner.Defs
 
 /-!
-# H4-028: the pyramid lemma
+# Rational pyramid clearance and forced-multiple counterexample bounds
 
-Source: `Silver (2026), doi:10.5281/zenodo.25305946` (Theorem 2 and the
-referee's general form).
+Source: `Silver (2026), doi:10.5281/zenodo.25305946`.
 
-* `pyramid_general`: for a finite set `V` of positive integers bounded by `M`, with least multiple
-  `v0` of `q ≥ 1`, the time `t = 1/q + 1/(q (M + v0))` clears every speed by `v0 / (q (M + v0))`.
-* `pyramid`: a counterexample `v : Fin k → ℕ` (no time clears `1/(k+1)`) with all speeds `≤ M`
-  contains, for every `1 ≤ q ≤ k`, a multiple of `q` smaller than `q M / (k + 1 - q)`.
+* `pyramid_general`: if `V` is a finite set of positive integer speeds (`∀ v ∈ V, 0 < v`) bounded
+  above by `M` (`∀ v ∈ V, v ≤ M`), `q` is a positive integer (`1 ≤ q`), and `v0 ∈ V` is a positive
+  speed in `V` such that every speed `v ∈ V` divisible by `q` satisfies `v0 ≤ v`, then the rational
+  time `t = 1/q + 1/(q (M + v0))` clears every `v ∈ V` by at least `v0 / (q (M + v0))`.
+* `pyramid`: if `v : Fin k → ℕ` is an indexed tuple of `k` positive speeds forming a lonely-runner
+  counterexample (`IsCounterexample v`) with `v i ≤ M` for all `i : Fin k`, and `q` is an integer
+  with `1 ≤ q ≤ k`, then there exists an index `i` with `q ∣ v i` and `v i * (k + 1 - q) < q * M`
+  (equivalently `v i < q M / (k + 1 - q)` since `1 ≤ q ≤ k` ensures `k + 1 - q ≥ 1`).
 -/
 
 @[expose] public section
@@ -76,9 +79,10 @@ theorem pyramid_point (q v0 M v : ℕ) (hq : 0 < q) (hv0 : 0 < v0) (hvM : v ≤ 
       rw [← add_div, div_le_one hqD]; exact key2
     linarith
 
-/-- **H4-028, general form.** For a finite set `V` of positive integers with maximum at most `M`
-and least multiple `v0` of `q ≥ 1`, the time `1/q + 1/(q (M + v0))` clears every speed by
-`v0 / (q (M + v0))`. -/
+/-- **General rational pyramid bound.** Let `V` be a finite set of positive integer speeds
+(`∀ v ∈ V, 0 < v`) bounded above by `M` (`∀ v ∈ V, v ≤ M`), let `q` be a positive integer (`1 ≤ q`),
+and let `v0 ∈ V` be a positive member of `V` such that every speed `v ∈ V` divisible by `q` satisfies
+`v0 ≤ v`. Then `t = 1/q + 1/(q (M + v0))` clears every `v ∈ V` by `v0 / (q (M + v0))`. -/
 theorem pyramid_general (V : Finset ℕ) (q v0 M : ℕ) (hq : 1 ≤ q) (hpos : ∀ v ∈ V, 0 < v)
     (hv0 : v0 ∈ V) (hleast : ∀ v ∈ V, q ∣ v → v0 ≤ v) (hM : ∀ v ∈ V, v ≤ M) :
     ∀ v ∈ V, (v0 : ℝ) / (q * (M + v0)) ≤ dist1 ((1 / (q : ℝ) + 1 / (q * (M + v0))) * v) :=
@@ -107,9 +111,11 @@ theorem clear_at_inv (q v : ℕ) (hq : 0 < q) (h : ¬ q ∣ v) :
       rw [← add_div, div_le_one hq']; exact hr'
     linarith
 
-/-- **H4-028 (pyramid lemma).** Let `v : Fin k → ℕ` be a counterexample (positive speeds, no time
-clearing `1/(k+1)`) with all speeds at most `M` (in particular `M = max v`), and `1 ≤ q ≤ k`.
-Then some speed is a multiple of `q` and smaller than `q M / (k + 1 - q)`. -/
+/-- **Forced-multiple pyramid bound.** Let `v : Fin k → ℕ` be an indexed tuple of `k` positive speeds
+forming a counterexample (`IsCounterexample v`, so no real time clears `1/(k+1)` for all `i`) with
+`v i ≤ M` for every `i : Fin k`, and let `q` be an integer satisfying `1 ≤ q ≤ k`. Then some speed
+`v i` is divisible by `q` and satisfies `v i * (k + 1 - q) < q * M` (equivalently
+`v i < q M / (k + 1 - q)` since `1 ≤ q ≤ k`). -/
 theorem pyramid {k : ℕ} (v : Fin k → ℕ) (hce : IsCounterexample v) (q M : ℕ) (hq1 : 1 ≤ q)
     (hqk : q ≤ k) (hM : ∀ i, v i ≤ M) :
     ∃ i, q ∣ v i ∧ v i * (k + 1 - q) < q * M := by

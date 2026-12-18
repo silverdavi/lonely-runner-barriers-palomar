@@ -3,12 +3,13 @@ module
 public import Atlas.LonelyRunner.Defs
 
 /-!
-# H6a-083 (W1): the weighted (individual-gap) Conjecture W is false at `k = 3`
+# Refutation of the weighted (individual-gap) Conjecture W at `k = 3`
 
-Source: `Silver (2026), Section 2` (W1).
-Only the refutation with the explicit witness is proved. The exact description of the feasible
-region `F(1,2,3)`, the local structure near the LRC point and the Farey-pair necessary condition
-are not formalized.
+Source: `Silver (2026), doi:10.5281/zenodo.25305946`, Section 9.2.
+Both the concrete three-runner infeasibility theorem `not_feasible_123` (`V = (1, 2, 3)`,
+`s = (0, 0, 0)`, `e = (13/50, 1/5, 13/50)`) and the resulting universal negation `conjecture_W_false`
+are proved here. The exact description of the full feasible region `F(1,2,3)` and the local
+structure near the uniform lonely-runner point are not formalized in this module.
 -/
 
 @[expose] public section
@@ -204,13 +205,16 @@ theorem cov123 : Covered ![1, 2, 3] ![0, 0, 0] ![51/200, 19/100, 51/200] :=
     (by decide +kernel) (by decide +kernel)
     (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
 
-/-- No time has `‖t‖ ≥ 13/50`, `‖2t‖ ≥ 1/5` and `‖3t‖ ≥ 13/50`. -/
+/-- Infeasibility of the concrete three-runner zero-shift instance `v = (1, 2, 3)`,
+`s = (0, 0, 0)`, `e = (13/50, 1/5, 13/50)`: no real time `t` satisfies `‖t‖ ≥ 13/50`,
+`‖2t‖ ≥ 1/5`, and `‖3t‖ ≥ 13/50` simultaneously. -/
 theorem not_feasible_123 : ¬ Feasible ![1, 2, 3] ![0, 0, 0] ![13/50, 1/5, 13/50] :=
   not_feasible_of_covered _ _ _ _ (by intro i; fin_cases i <;> norm_num) cov123
 
-/-- H6a-083 (W1): Conjecture W ("`e` is feasible for every `V` whenever
-`max e + sum e ≤ 1`") is false. Witness: `V = (1,2,3)`, `e = (13/50, 1/5, 13/50)`, for which
-`max e + sum e = 49/50`. -/
+/-- Refutation of universal weighted Conjecture W ("`e` is zero-shift feasible for every injective
+positive integer speed tuple `v` whenever `e j + ∑ i, e i ≤ 1` for all `j`"), proved by
+instantiating at `k = 3`, `v = (1, 2, 3)`, `e = (13/50, 1/5, 13/50)` (`max e + sum e = 49/50 ≤ 1`)
+and applying `not_feasible_123`. -/
 theorem conjecture_W_false :
     ¬ ∀ (k : ℕ) (v : Fin k → ℤ) (e : Fin k → ℚ), Function.Injective v → (∀ i, 0 < v i) →
       (∀ i, 0 ≤ e i) → (∀ j, e j + ∑ i, e i ≤ 1) → Feasible v 0 e := by

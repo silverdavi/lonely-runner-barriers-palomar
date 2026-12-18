@@ -5,11 +5,10 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Lonely Runner: definitions
+# Lonely runner definitions
 
-Copied verbatim (definitions and the elementary `dist1` lemmas) from
-`Silver (2026), doi:10.5281/zenodo.24641893`, so that proofs in that project can be ported into
-`Atlas` without change. Do not depend on LRC17; keep this copy in sync by hand.
+Basic lonely runner predicates and elementary properties of `dist1` adapted from the companion
+archive (`Silver (2026), doi:10.5281/zenodo.25305946`, `https://github.com/silverdavi/lonely-runner`):
 
 * `dist1 x`            : `‖x‖`, the distance from the real `x` to the nearest integer.
 * `HasLR v`            : the LR property of `v : Fin K → ℕ` (some `t` with `‖t v_i‖ ≥ 1/(K+1)` for all `i`).
@@ -17,9 +16,8 @@ Copied verbatim (definitions and the elementary `dist1` lemmas) from
 * `IsPrimitive v`      : the only common divisor of the coordinates is `1`.
 * `LRC m`              : every set of `m` distinct positive integers has the LR property.
 * `HypH K`             : hypothesis (H_K), i.e. `LRC m` for every `m < K`.
-
-Added here (not in LRC17): `LRCFin k`, the same statement for injective speed vectors
-`v : Fin k → ℕ`, and `lrc_iff_lrcFin` showing the two forms agree.
+* `LRCFin k`           : the vector form of `LRC(k)` for injective `v : Fin k → ℕ`, together with
+                         `lrc_iff_lrcFin` showing the set and vector forms agree.
 -/
 
 namespace LonelyRunner
